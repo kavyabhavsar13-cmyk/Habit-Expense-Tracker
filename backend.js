@@ -18,4 +18,8 @@ return{
     ,getEssentialExpenses(){
         return expenses.filter(expense=>expense.isEssential);
     }
+    ,getCategoryExpenses(category){
+        return expenses.filter(expense=>expense.category===category);
+}
+
 }
