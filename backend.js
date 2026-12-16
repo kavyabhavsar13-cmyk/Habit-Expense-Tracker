@@ -12,5 +12,8 @@ return{
         let totalExpenses=expenses.reduce((acc, expense)=>acc+expense.amount, 0);
         return budget-totalExpenses;
 }
+    ,getTotalspent(){
+        return expenses.reduce((acc, expense)=>acc+expense.amount, 0);
+    }
 }
 }
