@@ -37,3 +37,6 @@ function saveExpensesToCloud(expenseList) {
         })
 })
 }
+async function runTracker(){
+    
+}
