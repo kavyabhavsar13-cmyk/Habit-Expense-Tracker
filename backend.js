@@ -38,5 +38,11 @@ function saveExpensesToCloud(expenseList) {
 })
 }
 async function runTracker(){
-    
+    const tracker = createExpenseManager(500);
+
+
+  tracker.addExpense("Groceries", 100, "Food", true);
+  tracker.addExpense("Movie", 80, "Entertainment", false);
+  tracker.addExpense("Medicine", 120, "Health", true);
+  tracker.addExpense("Shopping", 50, "Personal", false);
 }
