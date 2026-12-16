@@ -26,3 +26,7 @@ return{
 }
 }
 }
+function saveExpensesToCloud(expenseList) {
+    return new Promise((resolve, reject) => {
+})
+}
