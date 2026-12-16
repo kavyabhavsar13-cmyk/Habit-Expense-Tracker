@@ -21,5 +21,8 @@ return{
     ,getCategoryExpenses(category){
         return expenses.filter(expense=>expense.category===category);
 }
-
+    ,getSummaryLabels(){
+        return expenses.map(expense=>`${expense.title} (${expense.amount}) - ${expense.category}`);
+}
+}
 }
