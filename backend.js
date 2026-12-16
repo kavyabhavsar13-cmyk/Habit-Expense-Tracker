@@ -57,4 +57,12 @@ async function runTracker(){
   console.log("Total Spent:", tracker.getTotalSpent());
 
   console.log("Remaining Budget:", tracker.getRemainingBudget());
+  try{
+    const result= await saveExpensesToCloud(tracker.getall());
+    console.log(result);
+
+}
+catch(error){
+    console.error("sync failed:", error);
+}
 }
