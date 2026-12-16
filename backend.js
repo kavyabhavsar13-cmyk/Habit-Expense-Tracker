@@ -5,6 +5,8 @@ return{
     addExpense(title, amount, category, isEssential){
     expenses.push({title, amount, category, isEssential});
     }
-    
+    ,getall(){
+        return [...expenses];
+    }
 }
 }
