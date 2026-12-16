@@ -28,5 +28,12 @@ return{
 }
 function saveExpensesToCloud(expenseList) {
     return new Promise((resolve, reject) => {
+        setTimeout(()=>{
+             if (expenseList.length === 0) {
+        reject("Error: No expenses to save.");
+      } else {
+        resolve(`Successfully synced ${expenseList.length} items to cloud.`)
+      }
+        })
 })
 }
