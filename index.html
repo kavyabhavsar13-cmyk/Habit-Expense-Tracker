@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Habit & Expense Tracker — track daily expenses against a monthly budget, build habits, view spending analytics and simulate cloud sync." />
+  <title>Habit &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">💸</div>
+        <div>
+          <h1>Habit &amp; Expense Tracker</h1>
+          <p class="brand-sub">Spend mindfully. Build better days.</p>
+        </div>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="App actions">
+        <button type="button" class="btn btn-ghost" id="btn-sample">✨ Sample data</button>
+        <button type="button" class="btn btn-ghost" id="btn-theme">🌙 Dark</button>
+        <button type="button" class="btn btn-ghost danger-text" id="btn-reset">↺ Reset data</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Budget overview -->
+    <section class="card budget-card" aria-labelledby="budget-heading">
+      <div class="card-head">
+        <h2 id="budget-heading">Monthly budget</h2>
+        <span class="period-badge" id="period-label"></span>
+      </div>
+
+      <div class="budget-content">
+        <div id="budget-ring"></div>
+        <div class="budget-stats">
+          <div class="stat">
+            <span>Spent</span>
+            <strong id="stat-spent">—</strong>
+          </div>
+          <div class="stat">
+            <span>Remaining</span>
+            <strong id="stat-remaining">—</strong>
+          </div>
+          <div class="stat">
+            <span>Budget</span>
+            <strong id="stat-budget">—</strong>
+          </div>
+        </div>
+      </div>
+      <div id="budget-alert" class="budget-alert" role="status"></div>
+
+      <form id="budget-form" class="budget-form" novalidate>
+        <label for="budget-input">Set monthly budget (₹)</label>
+        <div class="inline-field">
+          <input id="budget-input" name="budget" type="number" min="0.01" step="1" inputmode="decimal" placeholder="500" required />
+          <button type="submit" class="btn btn-secondary">Save</button>
+        </div>
+        <p class="field-error" id="budget-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Add / edit expense -->
+    <section class="card expense-form-card" aria-labelledby="expense-form-heading">
+      <div class="card-head">
+        <h2 id="expense-form-heading">Add an expense</h2>
+        <span class="muted" id="expense-form-mode">New expense</span>
+      </div>
+
+      <form id="expense-form" novalidate>
+        <div class="field">
+          <label for="exp-title">Title</label>
+          <input id="exp-title" name="title" type="text" maxlength="60" placeholder="e.g. Groceries" autocomplete="off" required />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="exp-amount">Amount (₹)</label>
+            <input id="exp-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required />
+          </div>
+          <div class="field">
+            <label for="exp-date">Date</label>
+            <input id="exp-date" name="date" type="date" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="exp-category">Category</label>
+            <select id="exp-category" name="category">
+              <option value="Food">Food</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Personal">Personal</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field checkbox-field">
+            <label class="checkbox-label" for="exp-essential">
+              <input id="exp-essential" name="isEssential" type="checkbox" />
+              <span>Essential expense</span>
+            </label>
+            <span class="hint">Rent, groceries, medicine…</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="exp-note">Note <span class="optional">(optional)</span></label>
+          <input id="exp-note" name="note" type="text" maxlength="120" placeholder="e.g. Weekly groceries" autocomplete="off" />
+        </div>
+
+        <p class="field-error" id="expense-error" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="expense-submit">Add expense</button>
+          <button type="button" class="btn btn-ghost hidden" id="expense-cancel">Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Analytics -->
+    <section class="card analytics-card" aria-labelledby="analytics-heading">
+      <div class="card-head">
+        <h2 id="analytics-heading">Spending analytics</h2>
+        <span class="muted">Based on this month’s expenses</span>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="panel">
+          <h3>By category</h3>
+          <div id="category-chart" class="chart-body"></div>
+        </article>
+
+        <article class="panel">
+          <h3>Essential vs non-essential</h3>
+          <div id="essential-chart" class="chart-body"></div>
+        </article>
+
+        <article class="panel">
+          <h3>Last 14 days</h3>
+          <div id="trend-chart" class="chart-body"></div>
+        </article>
+
+        <article class="panel">
+          <h3>Habit performance</h3>
+          <div id="habit-analytics" class="chart-body"></div>
+        </article>
+
+        <article class="panel insight-panel">
+          <h3>Habits &amp; spending insight</h3>
+          <div id="insight-box" class="chart-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Habits -->
+    <section class="card habits-card" aria-labelledby="habits-heading">
+      <div class="card-head">
+        <h2 id="habits-heading">Daily habits</h2>
+        <span class="muted" id="habit-summary"></span>
+      </div>
+
+      <form id="habit-form" class="habit-form" novalidate>
+        <div class="field habit-name-field">
+          <label for="habit-name" class="sr-only">Habit name</label>
+          <input id="habit-name" type="text" maxlength="40" placeholder="New habit, e.g. Drink 2L water" autocomplete="off" />
+        </div>
+        <div class="field habit-cat-field">
+          <label for="habit-category" class="sr-only">Linked spending category</label>
+          <select id="habit-category">
+            <option value="">No linked category</option>
+            <option value="Food">Food</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Personal">Personal</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Add habit</button>
+      </form>
+      <p class="field-error" id="habit-error" role="alert"></p>
+
+      <div id="habit-list" class="habit-list"></div>
+    </section>
+
+    <!-- Cloud sync -->
+    <section class="card sync-card" aria-labelledby="sync-heading">
+      <div class="card-head">
+        <h2 id="sync-heading">Cloud sync</h2>
+        <span class="badge badge-demo">Simulated</span>
+      </div>
+      <p class="muted sync-desc">
+        Simulates syncing this month’s expenses to a remote server. No data leaves your browser.
+      </p>
+
+      <div class="sync-meta">
+        <span id="sync-count" class="sync-count"></span>
+        <span id="last-synced" class="muted small"></span>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="sync-btn">☁️ Sync to cloud</button>
+      <p class="hint" id="sync-hint"></p>
+
+      <div id="sync-status" aria-live="polite"></div>
+    </section>
+
+    <!-- Expense list -->
+    <section class="card expenses-card" aria-labelledby="expenses-heading">
+      <div class="card-head">
+        <h2 id="expenses-heading">Expenses</h2>
+        <div class="list-controls">
+          <span class="muted" id="expense-count"></span>
+          <div class="segmented" role="group" aria-label="Expense list scope">
+            <button type="button" id="scope-month" class="segmented-btn active" aria-pressed="true">This month</button>
+            <button type="button" id="scope-all" class="segmented-btn" aria-pressed="false">All time</button>
+          </div>
+        </div>
+      </div>
+      <div id="expense-list" class="expense-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Data is stored locally in your browser. Built with vanilla HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="backend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
