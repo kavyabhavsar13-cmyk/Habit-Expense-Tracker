@@ -65,4 +65,12 @@ async function runTracker(){
 catch(error){
     console.error("sync failed:", error);
 }
+try{
+    const result= await saveExpensesToCloud([]);
+    console.log(result);
+
+}
+catch(error){
+    console.error("sync failed:", error);
+}
 }
