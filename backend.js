@@ -8,5 +8,9 @@ return{
     ,getall(){
         return [...expenses];
     }
+    ,getremainingBudget(){
+        let totalExpenses=expenses.reduce((acc, expense)=>acc+expense.amount, 0);
+        return budget-totalExpenses;
+}
 }
 }
