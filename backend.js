@@ -45,4 +45,16 @@ async function runTracker(){
   tracker.addExpense("Movie", 80, "Entertainment", false);
   tracker.addExpense("Medicine", 120, "Health", true);
   tracker.addExpense("Shopping", 50, "Personal", false);
+   console.log("Summary Labels:");
+  console.log(tracker.getSummaryLabels());
+
+  console.log("Essential Expenses:");
+  console.log(tracker.getEssentialExpenses());
+
+  console.log("Food Expenses:");
+  console.log(tracker.getCategoryExpenses("Food"));
+
+  console.log("Total Spent:", tracker.getTotalSpent());
+
+  console.log("Remaining Budget:", tracker.getRemainingBudget());
 }
